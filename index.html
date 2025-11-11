@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>futura black - Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/main.css">
+    
+    <link rel="icon" type="image/svg+xml" href="assets/logo/fb-favicon.svg"> 
+    </head>
+<body>
+
+    <div id="home-page">
+        <section class="hero">
+            <div class="dot-cluster" style="position: absolute; top: 40px; left: 30px; color: var(--text-dark); opacity: 0.3;">
+                <span></span><span></span><span></span> <span></span><span></span><span></span> <span></span><span></span><span></span>
+            </div>
+            <div class="abstract-icon" style="position: absolute; top: 50px; right: 40px;">
+                <svg width="35" height="35" viewbox="0 0 35 35" fill="none">
+                    <rect x="5" y="5" width="8" height="25" fill="var(--accent-primary)" opacity="0.4" /> 
+                    <rect x="15" y="10" width="8" height="20" fill="var(--accent-primary)" opacity="0.5" /> 
+                    <rect x="25" y="2" width="8" height="28" fill="var(--accent-primary)" opacity="0.6" />
+                </svg>
+            </div>
+
+            <h1 class="logo retro-title" id="logo-text">futura black</h1>
+            
+            <div class="carousel-container">
+                <div class="carousel" id="project-carousel">
+                    <div class="carousel-item" style="background-image: url('assets/hero/carousel-1.jpg');">PROJECT 01: DIGITAL BRANDING</div>
+                    <div class="carousel-item" style="background-image: url('assets/hero/carousel-2.jpg');">PROJECT 02: CAMPAIGN DESIGN</div>
+                    <div class="carousel-item" style="background-image: url('assets/hero/carousel-3.jpg');">PROJECT 03: GAME ENVIRONMENTS</div>
+                    <div class="carousel-item" style="background-image: url('assets/hero/carousel-4.jpg');">PROJECT 04: INTERACTIVE APPS</div>
+                </div>
+                <div class="carousel-nav" id="carousel-nav">
+                    </div>
+            </div>
+
+            <div class="btn-container">
+                <a href="#showcase" class="retro-btn">View Projects</a>
+                <a href="#contact" class="retro-btn retro-btn-secondary">Get in Touch</a>
+            </div>
+        </section>
+
+        <section class="wave-section-orange">
+             <div class="section">
+                <h2 class="section-title retro-title">Vision</h2>
+                <div class="vision-text" id="vision-text">Creating bold, playful visual systems that bridge retro gaming aesthetics with modern digital branding. Every pixel tells a story, every color choice sparks nostalgia, and every design invites interaction.</div>
+                <div class="btn-container">
+                    <a href="#services" class="retro-btn retro-btn-secondary">Explore Services</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="services">
+            <h2 class="section-title retro-title">Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/services/branding-icon.svg" alt="Digital Branding Icon">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title retro-title">Digital Branding</h3>
+                        <p class="service-desc">Complete visual identity systems for digital platforms, combining retro-futuristic aesthetics with contemporary brand strategy.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/services/campaign-icon.svg" alt="Campaign Design Icon">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title retro-title">Campaign Design</h3>
+                        <p class="service-desc">Eye-catching sales campaigns and social media content that captures attention and drives engagement through playful design.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/services/game-icon.svg" alt="Game Environments Icon">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title retro-title">Game Environments</h3>
+                        <p class="service-desc">Ludic and interactive visual experiences inspired by classic gaming culture and Japanese pop aesthetics.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-container">
+                <a href="#contact" class="retro-btn">Start a Project</a>
+            </div>
+        </section>
+
+        <section class="wave-section-maroon" id="showcase">
+            <h2 class="section-title retro-title">Featured Work</h2>
+            <div class="showcase-grid">
+                <div class="work-card" onclick="showProject('project-retro-gaming')">
+                    <div class="work-image" style="background-image: url('assets/projects/retro-gaming/thumbnail.jpg');"></div>
+                    <div class="work-info"><h3 class="work-title retro-title">Retro Gaming Brand</h3><p class="work-category">Digital Branding</p></div>
+                </div>
+                <div class="work-card" onclick="showProject('project-pop-culture')">
+                    <div class="work-image" style="background-image: url('assets/projects/pop-culture/thumbnail.jpg');"></div>
+                    <div class="work-info"><h3 class="work-title retro-title">Pop Culture Campaign</h3><p class="work-category">Social Media</p></div>
+                </div>
+                <div class="work-card" onclick="showProject('project-data-viz')">
+                    <div class="work-image" style="background-image: url('assets/projects/data-viz/thumbnail.jpg');"></div>
+                    <div class="work-info"><h3 class="work-title retro-title">Data Visualization</h3><p class="work-category">Infographics</p></div>
+                </div>
+                <div class="work-card" onclick="showProject('project-interactive')">
+                    <div class="work-image" style="background-image: url('assets/projects/interactive/thumbnail.jpg');"></div>
+                    <div class="work-info"><h3 class="work-title retro-title">Interactive Experience</h3><p class="work-category">Game Design</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title retro-title" id="about-title">About Me</h2>
+            <div class="about-content">
+                <p class="about-text" id="about-text">A 2D vector graphic designer specializing in visual communication systems with a passion for retro-futuristic aesthetics. Blending sci-fi influences, pop culture, and Japanese design sensibilities to create clean, fun, and memorable visual experiences. From digital branding to game-like environments, every project is an opportunity to push creative boundaries while maintaining clarity and purpose.</p>
+            </div>
+            <div class="btn-container">
+                <a href="#contact" class="retro-btn retro-btn-secondary">Let's Collaborate</a>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2 class="contact-title retro-title">Let's Connect</h2>
+            <div class="contact-info">
+                <a href="mailto:hello@futurablack.design" class="contact-item">
+                    <div class="contact-label">Email</div>
+                    <div id="contact-email">hello@futurablack.design</div>
+                </a>
+                <a href="https://wa.me/15551234567" target="_blank" class="contact-item">
+                    <div class="contact-label">WhatsApp/Phone</div>
+                    <div id="contact-phone">+1 (555) 123-4567</div>
+                </a>
+            </div>
+            <div class="btn-container">
+                <a href="mailto:hello@futurablack.design" class="retro-btn">Send an Email</a>
+            </div>
+        </section>
+    </div>
+
+    <div id="project-pages" style="display: none;">
+        <div id="project-retro-gaming" class="project-page">
+            <div class="project-header">
+                <button class="retro-btn retro-btn-secondary" onclick="showHomePage()">← Back to Home</button>
+                <h1 class="project-main-title retro-title">🎮 Retro Gaming Brand</h1>
+                <p class="project-category">Digital Branding</p>
+            </div>
+            <div class="project-hero-image" style="background-image: url('assets/projects/retro-gaming/hero-shot.jpg'); background-size: cover; background-position: center;">
+                </div>
+            <div class="project-content">
+                </div>
+            </div>
+
+        </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

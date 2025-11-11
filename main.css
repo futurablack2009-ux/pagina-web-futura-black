@@ -1,0 +1,460 @@
+/* --- CSS Variables for Easy Theming --- */
+:root {
+    --bg-light: #F5EBD9; /* Pale Yellow/Beige */
+    --text-dark: #4A3728; /* Brown/Dark Text */
+    --accent-primary: #FF9F5A; /* Orange Accent */
+    --accent-secondary: #6B2D5C; /* Maroon Accent */
+    --font-main: 'Space Mono', monospace;
+    --font-title: 'Righteous', cursive;
+}
+
+/* --- Global Reset and Typography --- */
+body {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.retro-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- Layout & Sections --- */
+.section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: var(--text-dark);
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: currentColor;
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px 80px;
+    position: relative;
+    background: var(--bg-light);
+    z-index: 2;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--accent-primary);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    z-index: 1;
+}
+
+.logo {
+    font-size: 48px;
+    margin-bottom: 40px;
+    text-align: center;
+    color: var(--text-dark);
+    position: relative;
+    z-index: 2;
+}
+
+/* --- Modern Carousel (JS controlled) --- */
+.carousel-container {
+    width: 100%;
+    max-width: 600px;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(74, 55, 40, 0.3);
+    background: var(--text-dark);
+    z-index: 2;
+}
+
+.carousel {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-item {
+    min-width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--bg-light);
+    background-color: var(--accent-primary);
+    
+    /* Background image styles for carousel content */
+    background-size: cover;
+    background-position: center;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.7); /* Adds contrast for text over image */
+
+    position: relative;
+    text-transform: uppercase;
+}
+
+.carousel-nav {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.dot.active {
+    background: var(--bg-light);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Wave Sections --- */
+.wave-section-orange {
+    background: var(--accent-primary);
+    padding: 60px 20px 80px;
+    position: relative;
+    margin-top: -1px;
+    color: var(--text-dark);
+}
+
+.wave-section-orange .section-title {
+    color: var(--text-dark);
+}
+
+.wave-section-orange::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--bg-light);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.wave-section-maroon {
+    background: var(--accent-secondary);
+    padding: 60px 20px 80px;
+    position: relative;
+    color: var(--bg-light);
+}
+
+.wave-section-maroon .section-title {
+    color: var(--bg-light);
+}
+
+.wave-section-maroon::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--bg-light);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* --- Vision and About Text Blocks --- */
+.vision-text, .about-content {
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px;
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(74, 55, 40, 0.2);
+    color: var(--text-dark);
+}
+
+/* --- Services Grid --- */
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.service-card {
+    background: white;
+    padding: 0;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 20px 40px rgba(74, 55, 40, 0.25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 30px;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 35px 70px rgba(74, 55, 40, 0.35);
+}
+
+.service-image {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #C4C4C4 0%, #A0A0A0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Style for SVG/PNG icon inside the service card image container */
+.service-image img {
+    max-width: 60%; 
+    max-height: 60%;
+    height: auto;
+}
+
+.service-content {
+    padding: 30px;
+}
+
+.service-title {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--accent-primary);
+}
+
+/* --- Showcase Grid --- */
+.showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.work-card {
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 25px 50px rgba(107, 45, 92, 0.4);
+    position: relative;
+}
+
+.work-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 40px 80px rgba(107, 45, 92, 0.5);
+}
+
+.work-image {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, #C4C4C4 0%, #A0A0A0 100%);
+    
+    /* Image integration styles for portfolio thumbnails */
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: var(--bg-light);
+}
+
+.work-info {
+    padding: 20px 30px;
+}
+
+.work-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--accent-primary);
+}
+
+.work-category {
+    font-size: 12px;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Contact Section --- */
+.contact {
+    background: var(--accent-secondary);
+    color: var(--bg-light);
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.contact-title {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: var(--bg-light);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-item {
+    background: rgba(245, 235, 217, 0.15);
+    padding: 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    transition: background 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    color: var(--bg-light);
+}
+
+.contact-item:hover {
+    background: rgba(255, 159, 90, 0.3);
+    transform: translateY(-4px);
+}
+
+.contact-label {
+    color: var(--accent-primary);
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* --- Buttons (Retro Game Buttons) --- */
+.retro-btn {
+    font-family: var(--font-title);
+    text-transform: uppercase;
+    padding: 15px 35px;
+    border: none;
+    background: var(--accent-primary);
+    color: var(--text-dark);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(255, 159, 90, 0.4);
+    letter-spacing: 1px;
+    display: inline-block;
+    border-radius: 50px;
+}
+
+.retro-btn:hover {
+    background: #FFB380;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(255, 159, 90, 0.5);
+}
+
+.retro-btn::before {
+    content: '▶';
+    margin-right: 8px;
+    animation: blink 1.5s infinite;
+}
+
+.retro-btn-secondary {
+    background: white;
+    color: var(--accent-primary);
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+}
+
+.btn-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* --- Project Page Styles (Simplified) --- */
+.project-page { display: none; }
+.project-hero-image {
+    /* Existing styles plus the background-image styles for project hero */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Remove unnecessary content alignment as image is now the focus */
+    display: block; 
+}
+.project-hero-content { display: none; } /* Hide the emoji icon when image is used */
+
+
+/* --- Animations (from original) --- */
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* --- Responsive Design (Mobile-First) --- */
+@media (min-width: 768px) {
+    .logo { font-size: 72px; }
+    .carousel-container { height: 400px; }
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+    .showcase-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-info { flex-direction: row; justify-content: center; }
+    .project-gallery { grid-template-columns: repeat(2, 1fr); }
+    .project-nav-grid { grid-template-columns: repeat(3, 1fr); }
+    .project-main-title { font-size: 64px; }
+}
